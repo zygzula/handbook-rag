@@ -1,0 +1,2 @@
+# Drop your knowledge-source PDF here, e.g. employee_handbook.pdf
+# Path is configured via RAG_PDF_PATH (see .env.example).
