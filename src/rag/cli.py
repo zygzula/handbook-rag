@@ -1,18 +1,3 @@
-"""Thin CLI layer. Holds ZERO business logic.
-
-The CLI only: parses args, calls `ingest` / `run_pipeline`, and renders
-output. All retrieval/LLM logic lives in the importable package, so the same
-functions back a future LangGraph, a FastAPI route, or a test — the CLI is
-just one of several possible front-ends.
-
-Commands:
-    rag ingest [--rebuild]            Build/refresh the Chroma index from the PDF.
-    rag ask "question" [--retrieval-only]
-                                      Ask a question. With --retrieval-only,
-                                      retrieve + score + print chunks and STOP
-                                      before any LLM call (no tokens spent).
-"""
-
 from __future__ import annotations
 
 import shutil

@@ -1,29 +1,3 @@
-"""Orchestration: the RAG flow expressed as discrete, node-shaped steps.
-
-    question
-       |
-       v
-   retrieve            -> documents + scored_chunks
-       |
-       v
-   evaluate_retrieval  -> retrieval_ok + retrieval_notes
-       |
-       v
-   generate            -> answer   (skipped when retrieval_only)
-       |
-       v
-    result
-
-Each function below has the LangGraph node signature on purpose:
-
-    def step(state: RAGState) -> RAGState (a partial update)
-
-They take the state, do one job, and return only the keys they changed.
-Today a plain Python function (`run_pipeline`) sequences them. Tomorrow,
-LangGraph's `StateGraph` sequences the *same* functions as nodes — no
-rewrite of the step bodies. That is the whole point of this layout.
-"""
-
 from __future__ import annotations
 
 from langchain_core.documents import Document
